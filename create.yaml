@@ -1,0 +1,21 @@
+---
+- hosts: localhost
+  connection: local
+
+  tasks:
+    - name: Create EC2 instances
+      amazon.aws.ec2_instances:
+        name: "{{item.name}}"
+        key_name: "aws"
+        instance_type: t2.micro
+        security_group: default
+        region: ap-south-1
+        aws_access_key: "{{access_key}}" # vault name defined
+        aws_secret_key: "{{secret_key}}" # vault name defined
+        network:
+          assign_public_ip: true
+        image_id: "{{ item.image }}"
+      loop:
+        - { image: "ami-06f1fc9ae5ae7f31e", name: "ansible-1" } # Update AMI ID according
+        - { image: "ami-0f5fcdfbd140e4ab7", name: "ansible-2" } # to your account
+        - { image: "ami-0f5fcdfbd140e4ab7", name: "ansible-3" }
